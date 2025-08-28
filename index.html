@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Maker</title>
+    
+    <!-- Link to your CSS file for styling -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Link to the PWA manifest file -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Include html2pdf.js library for PDF generation from a CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <!-- This is the form where the user will enter their details -->
+    <div class="form-container" id="resume-form">
+        <h1>Resume Maker</h1>
+        <h2>Personal Information</h2>
+        <input type="text" id="name" placeholder="Full Name (e.g., Suhail Mansuri)">
+        <input type="text" id="address" placeholder="Address (e.g., Vill+Post+Ps- Chiniya, Garhwa)">
+        <input type="email" id="email" placeholder="Email (e.g., suhailmansuri3971@gmail.com)">
+        <input type="tel" id="contact" placeholder="Contact No. (e.g., 7479893675)">
+        <label for="photo">Upload Your Photo:</label>
+        <input type="file" id="photo" accept="image/*">
+
+        <h2>Career Objective</h2>
+        <textarea id="objective" rows="4" placeholder="Your career objective...">A highly motivated and detail-oriented individual seeking to leverage my skills and experience in a challenging role. I am eager to contribute to a team-oriented environment, apply my dedication and perseverance to meet company goals, and grow professionally by continuously learning new skills.</textarea>
+
+        <h2>Skills, Hobbies, Experience</h2>
+        <textarea id="skills" rows="4" placeholder="Enter skills separated by commas (e.g., Tally Prime, Video Editing, English 25WPM)"></textarea>
+        <textarea id="hobbies" rows="4" placeholder="Enter hobbies separated by commas (e.g., Learning new Skills, Watch Technical Videos)"></textarea>
+        <textarea id="experience" rows="4" placeholder="Enter experience (e.g., 8 Months of experience as a salesman...)"></textarea>
+
+        <button id="generate-btn">Generate Resume</button>
+    </div>
+
+    <!-- This is the modern generating animation which is hidden by default -->
+    <div class="generating-animation" id="generating-animation" style="display: none;">
+        <div class="loader"></div>
+        <p>Generating Your Resume...</p>
+    </div>
+
+    <!-- This is the resume template that will be filled and shown after generation. It is also hidden by default. -->
+    <div class="resume-wrapper" id="resume-wrapper" style="display: none;">
+        <!-- This inner div is what gets converted to a PDF -->
+        <div id="resume-to-print" class="a4-size">
+            <h1 class="resume-title">RESUME</h1>
+            <hr class="separator">
+
+            <header class="resume-header">
+                <div class="personal-info">
+                    <h2 id="resume-name"></h2>
+                    <p id="resume-address"></p>
+                </div>
+                <div class="contact-info">
+                    <p><strong>E-mail:</strong> <span id="resume-email"></span></p>
+                    <p><strong>Contact No.:</strong> <span id="resume-contact"></span></p>
+                </div>
+                <div class="photo-container">
+                    <img id="resume-photo" src="" alt="User Photo">
+                </div>
+            </header>
+
+            <section class="objective-section">
+                <h3>Objective:</h3>
+                <p id="resume-objective"></p>
+            </section>
+
+            <section>
+                <h3>Skills:</h3>
+                <ul id="resume-skills">
+                    <!-- Skills will be populated here by JS -->
+                </ul>
+            </section>
+
+            <section>
+                <h3>Hobbies:</h3>
+                <ul id="resume-hobbies">
+                    <!-- Hobbies will be populated here by JS -->
+                </ul>
+            </section>
+
+            <section>
+                <h3>Experience:</h3>
+                <p id="resume-experience"></p>
+            </section>
+        </div>
+        <button id="download-btn">Download as PDF</button>
+    </div>
+
+    <!-- Script to register the Service Worker for PWA functionality -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+    
+    <!-- Link to your main JavaScript file. This should be the last thing before the closing </body> tag. -->
+    <script src="script.js"></script>
+
+</body>
+</html>

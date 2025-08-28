@@ -1,0 +1,16 @@
+{
+  "name": "Resume Maker",
+  "short_name": "Resume",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#007bff",
+  "description": "A simple tool to generate a professional resume.",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
